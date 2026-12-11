@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"/><meta name="robots" content="noindex, nofollow"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Sistema Operativo de Marca MariaE (Brand OS): Plan y Arquitectura</title><style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#0f172a;
+background:#fff;line-height:1.55;margin:0}
+.page{max-width:1120px;margin:0 auto;padding:36px 28px 64px}
+h1{font-size:28px;letter-spacing:-.02em;margin:0 0 14px;padding:28px 32px;border-radius:14px;color:#fff;
+background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)}
+h2{font-size:21px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid #e2e8f0}
+h3{font-size:16.5px;margin:24px 0 8px;color:#4c1d95}
+p,li{font-size:14.5px}
+blockquote{margin:16px 0;padding:14px 20px;border-left:4px solid #7c3aed;background:#f5f3ff;border-radius:8px;
+font-size:16px;font-weight:600}
+blockquote p{margin:0}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:13px}
+th{background:#f1f5f9;text-align:left;font-weight:700}
+th,td{border:1px solid #e2e8f0;padding:7px 9px;vertical-align:top}
+tr:nth-child(even) td{background:#fafafa}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12.5px}
+hr{border:0;border-top:1px solid #e2e8f0;margin:28px 0}
+.diagram{margin:14px 0 8px;overflow-x:auto}
+.diagram svg{width:100%;height:auto;display:block}
+@media print{.page{padding:0;max-width:none}h2{break-after:avoid}table,.diagram{break-inside:avoid}}
+</style></head><body><div class="page"><h1>Sistema Operativo de Marca MariaE (Brand OS): Plan y Arquitectura</h1>
+<p><strong>Preparado para:</strong> Dirección de MariaE (C.I. Creaciones Segar S.A.S., Medellín / Itagüí)<br />
+<strong>Preparado por:</strong> Brandgentic<br />
+<strong>Fecha:</strong> 11 de diciembre de 2026<br />
+<strong>Alcance:</strong> Un solo sistema compartido para los datos de producto, las fotos, los videos, las reglas de marca y las herramientas de IA de MariaE. Medellín lo maneja. Todos los mercados lo usan: Colombia, Estados Unidos, Brasil, los distribuidores de Latinoamérica (Perú, Venezuela, Nicaragua, Honduras y muchos otros) y Europa, empezando por España. Curvia funciona en el mismo sistema como segunda marca.<br />
+<strong>Diagrama:</strong> <a href="assets/brand-os-flujograma-ES.svg">assets/brand-os-flujograma-ES.svg</a> (PNG: <a href="assets/brand-os-flujograma-ES.png">assets/brand-os-flujograma-ES.png</a>)<br />
+<strong>Versión en inglés:</strong> <a href="MariaE-Brand-OS-Plan-EN.html">MariaE-Brand-OS-Plan-EN.md</a><br />
+<strong>Costos estimados:</strong> <a href="MariaE-Brand-OS-Costos-ES.html">MariaE-Brand-OS-Costos-ES.md</a>  </p>
+<hr />
+<h2>1. Resumen</h2>
+<p>MariaE fabrica sus prendas en Medellín desde 1993, y todo se hace en casa: la tela, la tintura, el patronaje y la confección. Hoy la marca vende en más países que nunca. Estados Unidos arranca de lleno en enero de 2027. Cintas MariaE ya vende en Brasil. Hay distribuidores activos en Perú, Venezuela, Nicaragua y Honduras. Muchos otros distribuidores y revendedores venden MariaE en Latinoamérica (entre ellos en México), y MariaE no tiene la lista completa de quiénes son. Además, MariaE ya tiene inventario en España, donde vive una comunidad colombiana muy grande. Por eso España es el primer paso natural hacia Europa.</p>
+<p>Hoy cada mercado nuevo copia fotos, vuelve a escribir los datos del producto, traduce por su cuenta y hace sus propias afirmaciones. Eso trae cuatro problemas: datos de producto que no coinciden entre mercados, tallas que confunden a las clientas, afirmaciones que incumplen las normas locales y fotos que en cada país parecen de una marca distinta.</p>
+<p>El <strong>Brand OS</strong> es un solo sistema que resuelve esto. Se basa en una idea:</p>
+<blockquote>
+<p><strong>Medellín es dueño de la verdad. Cada mercado es dueño de su voz, dentro de las reglas.</strong></p>
+</blockquote>
+<ul>
+<li><strong>Un solo registro de producto por referencia:</strong> el mismo SKU y el mismo código de barras (GTIN de Ofima) en todos los países, con las tallas traducidas para cada mercado.</li>
+<li><strong>Una sola biblioteca de fotos y videos:</strong> los originales se graban en Medellín y en Largo (Tampa Bay), y de ellos salen las versiones de cada mercado.</li>
+<li><strong>Un reglamento por mercado:</strong> idioma, escala de tallas, moneda y qué afirmaciones están permitidas (INVIMA, ANVISA, FTC/Amazon, COFEPRIS, Unión Europea y otros).</li>
+<li><strong>IA en la nube que nunca toca la prenda ni el cuerpo.</strong> La IA traduce, cambia textos, fondos, tablas de tallas y precios, y adapta el formato de los videos. La prenda y la mujer que la lleva quedan exactamente como se fotografiaron.</li>
+<li><strong>Cada mercado recibe el acceso que necesita:</strong> los mercados directos de la marca reciben más, los distribuidores menos, y todo acceso se puede retirar. MariaE sigue siendo dueña de cada cuenta, archivo y registro.</li>
+</ul>
+<hr />
+<h2>2. El punto de partida de MariaE</h2>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Hoy</th>
+<th>Lo que cambia con el Brand OS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Casa matriz</strong></td>
+<td>C.I. Creaciones Segar S.A.S., Itagüí (área metropolitana de Medellín). Integración vertical: ingeniería textil, tintura, corte, confección y patronaje propios</td>
+<td>Medellín pasa a ser el único lugar donde se escriben los datos del producto, las fotos originales y las reglas de marca</td>
+</tr>
+<tr>
+<td><strong>Datos de producto y códigos de barras</strong></td>
+<td>Ofima tiene las referencias, los SKU y los códigos de barras. El catálogo maestro de MariaE ya une Ofima, la antigua matriz de producto y los listados de EE. UU. y Brasil: un SKU global (en escala de tallas de EE. UU.) y un GTIN por variante</td>
+<td>El catálogo maestro pasa a ser la base de datos de producto (PIM) que leen todos los mercados. Los errores de códigos de barras que quedan se corrigen una vez, en la fuente</td>
+</tr>
+<tr>
+<td><strong>Producción de contenido</strong></td>
+<td>Estudio Medellín (catálogo, historia de la fábrica, Lives en español); Largo Live Studio, Tampa Bay (pruebas de talla bilingües para EE. UU., XS–4XL); creadoras en Brasil; distribuidores que hacen sus propias publicaciones (por ejemplo <code>@fajasmariae_venezuela</code>, <code>@fajasmariaeni</code>)</td>
+<td>Una sola biblioteca de originales, más plantillas aprobadas que cada mercado adapta en minutos</td>
+</tr>
+<tr>
+<td><strong>Mercados</strong></td>
+<td>Colombia (mercado local, manejado desde Medellín); EE. UU. (empresa en EE. UU.: Shopify <code>us.fajasmariae.com</code>, Amazon, TikTok Shop, Walmart, bodega 3PL en Miami); Brasil (Cintas MariaE: Shopify, TikTok Shop, Amazon.com.br, Mercado Livre); distribuidores en Latinoamérica (activos: Perú, Venezuela, Nicaragua, Honduras, y muchos que no están registrados); inventario ya en España</td>
+<td>Tres niveles de mercado con permisos claros (sección 5)</td>
+</tr>
+<tr>
+<td><strong>Marcas</strong></td>
+<td>MariaE (compresión premium, US $80–$120) y Curvia (moldeo diario, US $40–$50, nombre de trabajo pendiente del registro de marca en EE. UU.)</td>
+<td>Las dos marcas comparten el sistema, cada una con su propia guía de estilo, voz y biblioteca de imágenes</td>
+</tr>
+<tr>
+<td><strong>Puntos débiles conocidos</strong></td>
+<td>Las clientas dicen que las tallas "quedan pequeñas" frente a las tallas de EE. UU.; quejas por tiras y bandas de silicona; afirmaciones posquirúrgicas que en Amazon EE. UU. arriesgan las normas de dispositivos médicos; listados viejos vendidos por otros vendedores; distribuidores que no siempre usan los códigos de barras oficiales; no hay una lista completa de quiénes son los distribuidores</td>
+<td>Lo que dicen las clientas vuelve a I+D en Medellín, las afirmaciones se revisan automáticamente por mercado se exigen los códigos oficiales en todas partes, y cada distribuidor se registra para tener acceso</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Siete reglas de operación</h2>
+<ol>
+<li><strong>Medellín es dueño de la verdad.</strong> Los datos del producto (tela, nivel de compresión, construcción, cuidado), los SKU, los códigos de barras, las fotos originales y la guía de estilo solo los escriben los equipos de Medellín. Los demás los leen.</li>
+<li><strong>Un SKU y un código de barras en todo el mundo.</strong> El SKU global es el SKU de Ofima en escala de EE. UU. El GTIN es el código de barras de Ofima. Por mercado solo se traducen las tallas (CO <code>L</code> = US <code>M</code> = BR <code>M</code>). Ningún distribuidor crea sus propios códigos de barras ni SKU.</li>
+<li><strong>La IA nunca altera la prenda ni el cuerpo.</strong> La IA puede cambiar el texto, el idioma, el fondo, la tabla de tallas, el precio, los sellos y el formato. No puede cambiar la forma de la prenda, la tela, las costuras, el logo ni el cuerpo de la mujer que la lleva. Las fotos de antes y después son solo fotos reales y documentadas. Para una marca de compresión esto es una regla legal (publicidad honesta) y es la base de la confianza de la clienta.</li>
+<li><strong>Cada idioma se escribe por separado.</strong> El español colombiano, el inglés de EE. UU., el español de EE. UU., el portugués de Brasil, el español de cada país con distribuidor (Perú, Venezuela, Centroamérica) y el español de España se escriben cada uno por su lado, sin mezclarlos ni traducirlos palabra por palabra. Un hablante nativo revisa los textos principales en cada idioma.</li>
+<li><strong>Las afirmaciones se revisan para cada mercado antes de publicar.</strong> Las afirmaciones posquirúrgicas o médicas son las que tienen las normas más estrictas. Algo permitido en Colombia puede estar prohibido en Amazon EE. UU. o en Brasil. El sistema revisa cada texto con las reglas de ese mercado antes de que se pueda descargar.</li>
+<li><strong>Todos leen todo, cada uno escribe solo lo suyo.</strong> Los mercados leen toda la biblioteca aprobada. Solo escriben en su propia carpeta, sus propias palabras clave y su propio glosario local.</li>
+<li><strong>MariaE es dueña de todo. Los socios tienen acceso que se puede retirar.</strong> Las cuentas, los archivos, los datos y los servicios en la nube están a nombre de MariaE. Brandgentic y los distribuidores trabajan dentro del sistema con usuarios personales. Si una relación termina, se les apaga el acceso y todo el material queda con MariaE.</li>
+</ol>
+<hr />
+<h2>4. La arquitectura: cinco capas</h2>
+<div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1160" width="1500" height="1160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="ar-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
+<marker id="ar-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+<marker id="ar-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+<marker id="ar-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
+<marker id="ar-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+<marker id="ar-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/></marker>
+<marker id="ar-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+</defs>
+<rect x="0" y="0" width="1500" height="1160" rx="14" fill="#f8fafc" />
+<rect x="20" y="16" width="1460" height="58" rx="10" fill="#0f172a" />
+<text x="40" y="42" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start" >Brand OS de MariaE: cómo trabajan juntos los sistemas</text>
+<text x="40" y="62" font-size="11.5" font-weight="400" fill="#94a3b8" text-anchor="start" >Medellín es dueño de la verdad  ·  cada mercado es dueño de su voz, dentro de las reglas  ·  Colombia · EE. UU. · Brasil · distribuidores de Latinoamérica · España, luego Europa</text>
+<rect x="20" y="90" width="1370" height="172" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4" />
+<rect x="24" y="96" width="26" height="160" rx="7" fill="#7c3aed" />
+<text x="37" y="180.0" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle" transform="rotate(-90 37 176.0)" letter-spacing="1.2">CASA MATRIZ</text>
+<rect x="52" y="108" width="180" height="136" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2" filter="url(#sh)"/>
+<text x="62" y="128" font-size="12" font-weight="700" fill="#4c1d95" text-anchor="start" >Comercial y Exportación</text>
+<text x="62" y="146.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Referencias en Ofima</text>
+<text x="62" y="159.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >SKU y códigos de barras</text>
+<text x="62" y="173.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Colores, tallas CO / US / BR</text>
+<text x="62" y="186.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Lista de precios FCA</text>
+<text x="62" y="234" font-size="9.5" font-weight="700" fill="#4c1d95" text-anchor="start" >ESCRIBE → Ofima</text>
+<rect x="242" y="108" width="180" height="136" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2" filter="url(#sh)"/>
+<text x="252" y="128" font-size="12" font-weight="700" fill="#4c1d95" text-anchor="start" >Diseño, Patronaje e I+D</text>
+<text x="252" y="146.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Tela, nivel de compresión</text>
+<text x="252" y="159.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Construcción, cuidado, ajuste</text>
+<text x="252" y="173.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Estilos nuevos según lo</text>
+<text x="252" y="186.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >que dicen las clientas</text>
+<text x="252" y="234" font-size="9.5" font-weight="700" fill="#4c1d95" text-anchor="start" >ESCRIBE → Catálogo</text>
+<rect x="432" y="108" width="180" height="136" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2" filter="url(#sh)"/>
+<text x="442" y="128" font-size="12" font-weight="700" fill="#4c1d95" text-anchor="start" >Estudio Medellín</text>
+<text x="442" y="146.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Catálogo y fotos en modelo</text>
+<text x="442" y="159.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Historia “dentro de la fábrica”</text>
+<text x="442" y="173.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Lives en español</text>
+<text x="442" y="186.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >+ Estudio Largo (EE. UU.)</text>
+<text x="442" y="234" font-size="9.5" font-weight="700" fill="#4c1d95" text-anchor="start" >ESCRIBE → Biblioteca</text>
+<rect x="622" y="108" width="180" height="136" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2" filter="url(#sh)"/>
+<text x="632" y="128" font-size="12" font-weight="700" fill="#4c1d95" text-anchor="start" >Marca y Mercadeo</text>
+<text x="632" y="146.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Líder: Lisa</text>
+<text x="632" y="159.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Guías de estilo: MariaE,</text>
+<text x="632" y="173.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Cintas MariaE, Curvia</text>
+<text x="632" y="186.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Aprueba las plantillas</text>
+<text x="632" y="234" font-size="9.5" font-weight="700" fill="#4c1d95" text-anchor="start" >ESCRIBE → Brand Brain</text>
+<rect x="812" y="108" width="180" height="136" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2" filter="url(#sh)"/>
+<text x="822" y="128" font-size="12" font-weight="700" fill="#4c1d95" text-anchor="start" >Calidad y Regulatorio</text>
+<text x="822" y="146.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Afirmaciones sí / no</text>
+<text x="822" y="159.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >INVIMA, ANVISA, FTC …</text>
+<text x="822" y="173.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Reglas de etiqueta y tallas</text>
+<text x="822" y="186.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Con abogados locales</text>
+<text x="822" y="234" font-size="9.5" font-weight="700" fill="#4c1d95" text-anchor="start" >ESCRIBE → Reglas</text>
+<rect x="1002" y="108" width="180" height="136" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2" filter="url(#sh)"/>
+<text x="1012" y="128" font-size="12" font-weight="700" fill="#4c1d95" text-anchor="start" >Cuentas Américas</text>
+<text x="1012" y="146.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Líder: Daniela</text>
+<text x="1012" y="159.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Registro de distribuidores</text>
+<text x="1012" y="173.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >PE · VE · NI · HN + otros</text>
+<text x="1012" y="186.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Usuarios y llaves</text>
+<text x="1012" y="234" font-size="9.5" font-weight="700" fill="#4c1d95" text-anchor="start" >ESCRIBE → CRM</text>
+<rect x="1192" y="108" width="180" height="136" rx="9" fill="#7c3aed" />
+<text x="1202" y="128" font-size="12" font-weight="800" fill="#ffffff" text-anchor="start" >C.I. Creaciones Segar</text>
+<text x="1202" y="146.0" font-size="10" font-weight="400" fill="#ede9fe" text-anchor="start" >Itagüí · Medellín · desde 1993</text>
+<text x="1202" y="159.5" font-size="10" font-weight="400" fill="#ede9fe" text-anchor="start" >De la tela a la prenda, en casa</text>
+<text x="1202" y="173.0" font-size="10" font-weight="400" fill="#ede9fe" text-anchor="start" >MariaE · Cintas · Curvia</text>
+<rect x="1198" y="198" width="168" height="40" rx="7" fill="#ffffff" fill-opacity="0.16"/>
+<text x="1204" y="214" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="start" >Medellín: dueño de la verdad</text>
+<text x="1204" y="230" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="start" >Mercados: dueños de su voz</text>
+<rect x="20" y="302" width="1370" height="198" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.4" />
+<rect x="24" y="308" width="26" height="186" rx="7" fill="#2563eb" />
+<text x="37" y="405.0" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle" transform="rotate(-90 37 401.0)" letter-spacing="1.2">NÚCLEO DE DATOS</text>
+<rect x="52" y="320" width="180" height="130" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" filter="url(#sh)"/>
+<text x="62" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="start" >Ofima (ERP)</text>
+<text x="62" y="358.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Referencias, SKU globales</text>
+<text x="62" y="371.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Un GTIN por variante</text>
+<text x="62" y="385.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Tallas CO / US / BR</text>
+<text x="62" y="398.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Precios FCA</text>
+<text x="62" y="440" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" >Sistema oficial</text>
+<rect x="242" y="320" width="180" height="130" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" filter="url(#sh)"/>
+<text x="252" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="start" >Catálogo maestro (PIM)</text>
+<text x="252" y="358.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Datos por referencia</text>
+<text x="252" y="371.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Mapa de tallas por mercado</text>
+<text x="252" y="385.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Textos ES · EN · PT</text>
+<text x="252" y="398.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Estado de listados</text>
+<text x="252" y="440" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" >Ya construido</text>
+<rect x="432" y="320" width="180" height="130" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" filter="url(#sh)"/>
+<text x="442" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="start" >Biblioteca foto y video</text>
+<text x="442" y="358.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Bruto → originales</text>
+<text x="442" y="371.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >/Localized/{mercado}/</text>
+<text x="442" y="385.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Etiquetas por ref. y SKU</text>
+<text x="442" y="398.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Sellos de mejor desempeño</text>
+<text x="442" y="440" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" >Nube → DAM</text>
+<rect x="622" y="320" width="180" height="130" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" filter="url(#sh)"/>
+<text x="632" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="start" >Brand Brain</text>
+<text x="632" y="358.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Guía de estilo y voz</text>
+<text x="632" y="371.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >por mercado y marca</text>
+<text x="632" y="385.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Voz de la clienta (VoC)</text>
+<text x="632" y="398.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Notas de competencia</text>
+<text x="632" y="440" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" >MariaE · Cintas · Curvia</text>
+<rect x="812" y="320" width="180" height="130" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" filter="url(#sh)"/>
+<text x="822" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="start" >Reglas por mercado</text>
+<text x="822" y="358.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Afirmaciones sí / no</text>
+<text x="822" y="371.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Registros, etiquetas</text>
+<text x="822" y="385.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Políticas de marketplaces</text>
+<text x="822" y="398.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Por país</text>
+<text x="822" y="440" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" >Primero US · CO · BR</text>
+<rect x="1002" y="320" width="180" height="130" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" filter="url(#sh)"/>
+<text x="1012" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="start" >CRM de marca</text>
+<text x="1012" y="358.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Creadoras, clientas</text>
+<text x="1012" y="371.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Compradores mayoristas</text>
+<text x="1012" y="385.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Distribuidores, contactos</text>
+<text x="1012" y="398.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Por marca y mercado</text>
+<text x="1012" y="440" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" >Cada mercado: lo suyo</text>
+<rect x="1192" y="320" width="180" height="130" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" filter="url(#sh)"/>
+<text x="1202" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="start" >Datos de mercado</text>
+<text x="1202" y="358.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Ventas, pauta, ROAS</text>
+<text x="1202" y="371.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Búsquedas Amazon y Google</text>
+<text x="1202" y="385.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Mercado Libre, TikTok</text>
+<text x="1202" y="398.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Reseñas, competencia</text>
+<text x="1202" y="440" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" >Solo cargas automáticas</text>
+<path d="M 142.0 244 L 142.0 318" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ar-purple)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 332.0 244 L 332.0 318" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ar-purple)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 522.0 244 L 522.0 318" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ar-purple)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 712.0 244 L 712.0 318" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ar-purple)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 902.0 244 L 902.0 318" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ar-purple)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1092.0 244 L 1092.0 318" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ar-purple)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 142.0 450 L 142.0 466 L 320.0 466 L 320.0 452" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ar-blue)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="231.0" y="462" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle" >sinc. automática</text>
+<path d="M 344.0 450 L 344.0 466 L 510.0 466 L 510.0 452" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ar-blue)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="427.0" y="462" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle" >etiqueta ref./SKU</text>
+<path d="M 1282.0 450 L 1282.0 484 L 534.0 484 L 534.0 452" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ar-blue)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="942.0" y="480" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle" >sellos de mejor desempeño</text>
+<rect x="20" y="542" width="640" height="248" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4" />
+<rect x="20" y="542" width="640" height="28" rx="12" fill="#475569" />
+<rect x="20" y="558" width="640" height="12" rx="0" fill="#475569" />
+<text x="36" y="561" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="start" letter-spacing="1">ACCESO Y CONTROL</text>
+<rect x="730" y="542" width="660" height="248" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.4" />
+<rect x="730" y="542" width="660" height="28" rx="12" fill="#059669" />
+<rect x="730" y="558" width="660" height="12" rx="0" fill="#059669" />
+<text x="746" y="561" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="start" letter-spacing="1">ESTUDIO DE IA  ·  en la cuenta de Google Cloud de MariaE</text>
+<rect x="34" y="582" width="300" height="96" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#sh)"/>
+<text x="44" y="602" font-size="12" font-weight="700" fill="#1e293b" text-anchor="start" >Usuarios y roles  ·  Microsoft 365</text>
+<text x="44" y="620" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Usuario personal de Microsoft 365 para todos</text>
+<text x="44" y="635" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Distribuidores y socios entran como invitados</text>
+<text x="44" y="650" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Sin contraseñas compartidas · se apaga en un lugar</text>
+<rect x="346" y="582" width="300" height="96" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#sh)"/>
+<text x="356" y="602" font-size="12" font-weight="700" fill="#1e293b" text-anchor="start" >Conector de solo lectura (MCP)</text>
+<text x="356" y="620" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >La IA lee en vivo datos, fotos, estilos, reglas y</text>
+<text x="356" y="635" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >palabras clave; nunca cambia los datos maestros</text>
+<text x="356" y="650" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Sin copias propias que se desactualizan</text>
+<rect x="34" y="690" width="300" height="96" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#sh)"/>
+<text x="44" y="710" font-size="12" font-weight="700" fill="#1e293b" text-anchor="start" >Aprobaciones y registro</text>
+<text x="44" y="728" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Plantillas y textos nuevos: Medellín + mercado</text>
+<text x="44" y="743" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Cada pieza registra quién la hizo, de qué</text>
+<text x="44" y="758" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >original salió y con qué reglas</text>
+<rect x="346" y="690" width="300" height="96" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#sh)"/>
+<text x="356" y="710" font-size="12" font-weight="700" fill="#1e293b" text-anchor="start" >Puerta de IA  ·  una llave por mercado</text>
+<text x="356" y="728" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Presupuesto mensual, herramientas, registro de uso</text>
+<text x="356" y="743" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >CO · US · BR · PE · VE · NI · HN · ES</text>
+<text x="356" y="758" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Medellín ve el gasto por mercado</text>
+<rect x="744" y="582" width="310" height="96" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="754" y="602" font-size="12" font-weight="700" fill="#064e3b" text-anchor="start" >Gemini  ·  textos e idiomas</text>
+<text x="754" y="620" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Escribe con la voz de cada mercado desde el catálogo</text>
+<text x="754" y="635" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Traduce con cada glosario · palabras clave locales</text>
+<text x="754" y="650" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Revisa cada afirmación contra las reglas</text>
+<rect x="1066" y="582" width="310" height="96" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="1076" y="602" font-size="12" font-weight="700" fill="#064e3b" text-anchor="start" >Nano Banana 3  ·  capas de imagen</text>
+<text x="1076" y="620" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >BLOQUEA las capas de la prenda y del cuerpo</text>
+<text x="1076" y="635" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Cambia texto, fondo, tabla de tallas, precio, sellos</text>
+<text x="1076" y="650" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Fuentes y colores exactos · C2PA / SynthID</text>
+<rect x="744" y="690" width="310" height="96" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="754" y="710" font-size="12" font-weight="700" fill="#064e3b" text-anchor="start" >Video y voz</text>
+<text x="754" y="728" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Recortes y formatos: 9:16 · 1:1 · 16:9</text>
+<text x="754" y="743" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Subtítulos + locución ES · EN · PT</text>
+<text x="754" y="758" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Nunca mujeres generadas por IA con la prenda</text>
+<rect x="1066" y="690" width="310" height="96" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="1076" y="710" font-size="12" font-weight="700" fill="#064e3b" text-anchor="start" >Control de calidad (automático)</text>
+<text x="1076" y="728" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Afirmaciones vs. reglas · GTIN oficial</text>
+<text x="1076" y="743" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Tabla de tallas · texto legal · credencial</text>
+<text x="1076" y="758" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Si falla vuelve a una persona; nunca se publica solo</text>
+<path d="M 332.0 500 L 332.0 510 L 1282.0 510 L 1282.0 500" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 522.0 500 L 522.0 510" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 712.0 500 L 712.0 510" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 902.0 500 L 902.0 510" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 496.0 510 L 496.0 580" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="506.0" y="526" font-size="9.5" font-weight="700" fill="#059669" text-anchor="start" >contexto en vivo · solo lectura</text>
+<path d="M 646 630.0 L 742 630.0" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="695.0" y="612.0" font-size="9" font-weight="700" fill="#059669" text-anchor="middle" >contexto</text>
+<text x="695.0" y="623.0" font-size="9" font-weight="700" fill="#059669" text-anchor="middle" >de marca</text>
+<path d="M 646 738.0 L 742 738.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ar-ink)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="695.0" y="720.0" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle" >pedidos</text>
+<text x="695.0" y="731.0" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle" >revisados</text>
+<path d="M 1054 630.0 L 1064 630.0" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#ar-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 899.0 678 L 899.0 688" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#ar-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1221.0 678 L 1221.0 688" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#ar-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1054 738.0 L 1064 738.0" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#ar-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="834" width="1370" height="262" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4" />
+<rect x="24" y="840" width="26" height="250" rx="7" fill="#d97706" />
+<text x="37" y="969.0" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle" transform="rotate(-90 37 965.0)" letter-spacing="1.2">MERCADOS</text>
+<rect x="52" y="846" width="1320" height="30" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4" />
+<text x="64" y="865" font-size="10.5" font-weight="700" fill="#78350f" text-anchor="start" >HERRAMIENTAS   ·   Portal de mercados (adaptar en 1 clic)   ·   App de Canva (distribuidores)   ·   Plugin Figma / Photoshop (diseñadores)   ·   Chat con IA, solo lectura</text>
+<rect x="52" y="886" width="592" height="198" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4" fill-opacity="0.55"/>
+<text x="64" y="904" font-size="11" font-weight="800" fill="#78350f" text-anchor="start" letter-spacing="0.6">A · MERCADOS DIRECTOS DE LA MARCA</text>
+<rect x="62" y="914" width="182" height="138" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4" filter="url(#sh)"/>
+<rect x="72" y="924" width="30" height="18" rx="5" fill="#d97706" />
+<text x="87" y="937" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >CO</text>
+<text x="110" y="938" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start" >Colombia</text>
+<text x="72" y="960.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Mercado local, manejado</text>
+<text x="72" y="973.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >desde Medellín</text>
+<text x="72" y="987.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >WhatsApp · TikTok ·</text>
+<text x="72" y="1000.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Instagram · Mercado Libre</text>
+<text x="72" y="1042" font-size="9.5" font-weight="700" fill="#78350f" text-anchor="start" >es-CO · COP · INVIMA</text>
+<rect x="254" y="914" width="182" height="138" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4" filter="url(#sh)"/>
+<rect x="264" y="924" width="30" height="18" rx="5" fill="#d97706" />
+<text x="279" y="937" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >US</text>
+<text x="302" y="938" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start" >EE. UU.</text>
+<text x="264" y="960.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Empresa en EE. UU.</text>
+<text x="264" y="973.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >+ Brandgentic</text>
+<text x="264" y="987.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Shopify · Amazon · TikTok</text>
+<text x="264" y="1000.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Shop · Walmart · 3PL Miami</text>
+<text x="264" y="1042" font-size="9.5" font-weight="700" fill="#78350f" text-anchor="start" >en-US + es-US · USD · FTC</text>
+<rect x="446" y="914" width="182" height="138" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4" filter="url(#sh)"/>
+<rect x="456" y="924" width="30" height="18" rx="5" fill="#d97706" />
+<text x="471" y="937" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >BR</text>
+<text x="494" y="938" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start" >Brasil · Cintas MariaE</text>
+<text x="456" y="960.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Shopify · TikTok Shop ·</text>
+<text x="456" y="973.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Amazon.com.br ·</text>
+<text x="456" y="987.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Mercado Livre</text>
+<text x="456" y="1000.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Creadoras en Brasil</text>
+<text x="456" y="1042" font-size="9.5" font-weight="700" fill="#78350f" text-anchor="start" >pt-BR · BRL · ANVISA</text>
+<text x="64" y="1076" font-size="9.5" font-weight="600" fill="#0f172a" text-anchor="start" >Leen todo · escriben su carpeta, palabras clave, glosario y campos locales</text>
+<rect x="656" y="886" width="404" height="198" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4" fill-opacity="0.55"/>
+<text x="668" y="904" font-size="11" font-weight="800" fill="#78350f" text-anchor="start" letter-spacing="0.6">B · DISTRIBUIDORES · LATINOAMÉRICA (DANIELA)</text>
+<rect x="668" y="916" width="30" height="18" rx="5" fill="#d97706" />
+<text x="683" y="929" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >PE</text>
+<text x="704" y="929" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Perú</text>
+<rect x="796" y="916" width="30" height="18" rx="5" fill="#d97706" />
+<text x="811" y="929" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >VE</text>
+<text x="832" y="929" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Venezuela</text>
+<rect x="924" y="916" width="30" height="18" rx="5" fill="#d97706" />
+<text x="939" y="929" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >NI</text>
+<text x="960" y="929" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Nicaragua</text>
+<rect x="668" y="940" width="30" height="18" rx="5" fill="#d97706" />
+<text x="683" y="953" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >HN</text>
+<text x="704" y="953" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Honduras</text>
+<rect x="796" y="940" width="30" height="18" rx="5" fill="#d97706" />
+<text x="811" y="953" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >+</text>
+<text x="832" y="953" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >otros, sin registro</text>
+<text x="668" y="982" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >Los distribuidores desconocidos se registran</text>
+<text x="668" y="997" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >Kits de campaña mensuales, con precio, moneda,</text>
+<text x="668" y="1012" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >WhatsApp y promesa de envío locales ya llenos</text>
+<text x="668" y="1027" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >GTIN oficiales obligatorios en cada listado</text>
+<text x="668" y="1076" font-size="9.5" font-weight="600" fill="#0f172a" text-anchor="start" >Leen lo aprobado · escriben solo en su carpeta</text>
+<rect x="1072" y="886" width="300" height="198" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4" fill-opacity="0.55" stroke-dasharray="5 4"/>
+<text x="1084" y="904" font-size="11" font-weight="800" fill="#78350f" text-anchor="start" letter-spacing="0.6">C · PRÓXIMO: ESPAÑA, LUEGO EUROPA</text>
+<rect x="1084" y="916" width="30" height="18" rx="5" fill="#d97706" />
+<text x="1099" y="929" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >ES</text>
+<text x="1122" y="930" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start" >España</text>
+<text x="1084" y="958" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >Inventario ya en España</text>
+<text x="1084" y="973" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >es-ES + comunidad colombiana</text>
+<text x="1084" y="988" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >EUR · tallas UE · reglas UE</text>
+<text x="1084" y="1003" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >Luego otros países de la UE</text>
+<text x="1084" y="1076" font-size="9.5" font-weight="600" fill="#0f172a" text-anchor="start" >Se abre con España · antes reglas, tallas, idioma</text>
+<path d="M 496.0 846 L 496.0 788" fill="none" stroke="#0f172a" stroke-width="2.2" marker-end="url(#ar-ink)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="506.0" y="816" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="start" >pedidos firmados con la llave del mercado</text>
+<path d="M 34 612 L 28 612 L 28 832" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ar-slate)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1221.0 786 L 1221.0 844" fill="none" stroke="#d97706" stroke-width="2.6" marker-end="url(#ar-amber)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1211.0" y="816" font-size="9.5" font-weight="700" fill="#78350f" text-anchor="end" >piezas aprobadas y firmadas → biblioteca /Localized/{mercado}/ → listas para publicar</text>
+<path d="M 1390 965.0 L 1440 965.0 L 1440 385 L 1374 385" fill="none" stroke="#e11d48" stroke-width="2.4" marker-end="url(#ar-rose)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1440 385 L 1440 176 L 1374 176" fill="none" stroke="#e11d48" stroke-width="2.4" marker-end="url(#ar-rose)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1462" y="570.5" font-size="10.5" font-weight="800" fill="#e11d48" text-anchor="middle" transform="rotate(-90 1462 570.5)" letter-spacing="1">RETROALIMENTACIÓN  ·  VENTAS · PAUTA · RESEÑAS · VOZ DE LA CLIENTA</text>
+<rect x="20" y="1108" width="1460" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+<path d="M 36 1128 L 70 1128" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ar-purple)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="1132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Escribe originales</text>
+<path d="M 210.2 1128 L 244.2 1128" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#ar-blue)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="252.2" y="1132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Sinc. automática</text>
+<path d="M 372.6 1128 L 406.6 1128" fill="none" stroke="#475569" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ar-slate)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="414.6" y="1132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Usuarios y permisos</text>
+<path d="M 552.7 1128 L 586.7 1128" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ar-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="594.7" y="1132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Solo lectura</text>
+<path d="M 691.5 1128 L 725.5 1128" fill="none" stroke="#0f172a" stroke-width="2.4" marker-end="url(#ar-ink)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="733.5" y="1132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Pedidos de IA (llave)</text>
+<path d="M 883.4 1128 L 917.4 1128" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#ar-amber)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="925.4" y="1132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Piezas por mercado</text>
+<path d="M 1057.6 1128 L 1091.6 1128" fill="none" stroke="#e11d48" stroke-width="2.4" marker-end="url(#ar-rose)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1099.6" y="1132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Retroalimentación</text>
+</svg></div>
+<h3>Capa 1: Casa matriz en Medellín (escribe los originales)</h3>
+<table>
+<thead>
+<tr>
+<th>Equipo (rol)</th>
+<th>Escribe</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Diseño, patronaje e I+D</strong></td>
+<td>Datos del producto en el catálogo maestro: tela, nivel de compresión, construcción, cuidado, notas de ajuste</td>
+<td>También recibe lo que dicen las clientas (tallas, tiras, estilos nuevos) a través del ciclo de retroalimentación</td>
+</tr>
+<tr>
+<td><strong>Comercial, exportaciones y operaciones</strong></td>
+<td>Ofima: referencias, SKU, códigos de barras, colores, tallas, lista de precios FCA</td>
+<td>Ofima sigue siendo el sistema oficial de SKU y códigos de barras</td>
+</tr>
+<tr>
+<td><strong>Estudio Medellín</strong></td>
+<td>Fotos y videos originales: catálogo, en modelo, "dentro de la fábrica", Lives en español</td>
+<td>El estudio de Largo en EE. UU. también sube originales (cuerpos y tallas de EE. UU.)</td>
+</tr>
+<tr>
+<td><strong>Marca y mercadeo</strong> (líder: <strong>Lisa</strong>)</td>
+<td>Guía de estilo: logo, colores, tipografías, reglas de foto, tono de voz. MariaE, Cintas MariaE y Curvia tienen cada una la suya</td>
+<td>Aprueba las plantillas que pueden usar los mercados</td>
+</tr>
+<tr>
+<td><strong>Cuentas de las Américas</strong> (líder: <strong>Daniela</strong>)</td>
+<td>Registros de distribuidores en el CRM de marca: quién es cada distribuidor, su país, canales, contrato y contactos</td>
+<td>Maneja el registro de distribuidores, y aprueba sus usuarios y llaves de mercado (ver capa 5)</td>
+</tr>
+<tr>
+<td><strong>Calidad y asuntos regulatorios</strong></td>
+<td>Biblioteca de reglas por mercado: afirmaciones permitidas y prohibidas, registros (INVIMA, ANVISA y otros), reglas de etiquetado</td>
+<td>Trabaja con abogados locales en cada mercado</td>
+</tr>
+</tbody>
+</table>
+<p><em>Lisa (mercadeo) y Daniela (cuentas de las Américas) están confirmadas. MariaE debe confirmar quién lidera I+D, el estudio, y calidad y regulatorio.</em></p>
+<h3>Capa 2: Núcleo de datos de la marca (la única fuente de verdad)</h3>
+<table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Qué guarda</th>
+<th>Quién escribe</th>
+<th>Quién lee</th>
+<th>Empezar con (liviano) → crecer a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ofima (ERP)</strong></td>
+<td>Referencias, SKU globales, GTIN, colores, tallas CO/US/BR, precios FCA</td>
+<td>Comercial y operaciones en Medellín</td>
+<td>Catálogo maestro (sincronización automática en una sola dirección)</td>
+<td>Ya existe</td>
+</tr>
+<tr>
+<td><strong>Catálogo maestro (PIM)</strong></td>
+<td>Datos del producto, mapa de tallas por mercado, textos en ES/EN/PT, estado de cada listado por canal</td>
+<td>I+D y mercadeo de producto en Medellín. Los mercados solo llenan sus campos locales</td>
+<td>Todos los mercados, herramientas de IA</td>
+<td>Ya construido (base de datos compartida). Con el tiempo se agregan tallas de Europa y más idiomas</td>
+</tr>
+<tr>
+<td><strong>Biblioteca de fotos y videos (DAM)</strong></td>
+<td>Archivos en bruto, originales terminados, versiones de cada mercado en <code>/Localized/{mercado}/</code></td>
+<td>Los estudios (originales). La IA y los mercados (solo su carpeta)</td>
+<td>Todos los mercados, herramientas de IA</td>
+<td>Almacenamiento en la nube con reglas claras de carpetas y nombres (por referencia y SKU). Se pasa a un producto DAM dedicado cuando el número de mercados lo justifique</td>
+</tr>
+<tr>
+<td><strong>Brand Brain y guías de estilo</strong></td>
+<td>Guía de estilo, voz y vocabulario por mercado, investigación de clientas, notas sobre la competencia</td>
+<td>Equipo de marca en Medellín, investigación de Brandgentic</td>
+<td>Todos los mercados, herramientas de IA</td>
+<td>Ya funciona para Fajas MariaE (EE. UU. y mercados de habla hispana) y Cintas MariaE (Brasil). Se agrega Curvia y luego España</td>
+</tr>
+<tr>
+<td><strong>Biblioteca de reglas por mercado</strong></td>
+<td>Afirmaciones permitidas y prohibidas, registros, reglas de etiquetado y de tablas de tallas, políticas de cada marketplace, por país</td>
+<td>Calidad y regulatorio en Medellín, abogados locales</td>
+<td>Todos los mercados, revisiones automáticas de la IA</td>
+<td>Arranca con EE. UU., CO y BR, que ya conocemos en detalle. Los demás se agregan antes de cada lanzamiento</td>
+</tr>
+<tr>
+<td><strong>CRM de marca</strong></td>
+<td>Creadoras, clientas, compradores mayoristas, distribuidores y sus contactos, por marca y mercado</td>
+<td>Cada mercado (solo sus propios registros)</td>
+<td>Medellín y el propio mercado</td>
+<td>El CRM de Brandgentic, que ya está en uso</td>
+</tr>
+<tr>
+<td><strong>Datos de mercado y resultados</strong></td>
+<td>Ventas, pauta (Meta, TikTok, Google, Amazon), datos de búsqueda de Amazon, volumen de búsqueda en Google, Mercado Libre, reseñas (Judge.me y marketplaces), seguimiento de la competencia</td>
+<td>Solo cargas automáticas</td>
+<td>Medellín, los mercados (sus datos y los ganadores globales)</td>
+<td>La plataforma de datos de Brandgentic. Cada mercado nuevo conecta sus canales desde el primer día</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conexiones automáticas dentro del núcleo:</strong></p>
+<ul>
+<li>Ofima → catálogo maestro: los SKU, códigos de barras y tallas se sincronizan en una sola dirección. Si otra fuente no coincide, gana Ofima y se reporta la diferencia.</li>
+<li>Catálogo maestro → biblioteca: cada imagen se etiqueta con su referencia y sus SKU. Si alguien busca "FJ412ST", aparecen todas sus fotos, videos y versiones por mercado.</li>
+<li>Datos de resultados → biblioteca: el material que vende bien en cualquier mercado recibe un sello de <strong>"mejor desempeño"</strong>, para que los otros mercados lo encuentren.</li>
+</ul>
+<h3>Capa 3: Acceso y control</h3>
+<ul>
+<li><strong>Usuarios y roles (Microsoft 365).</strong> Cada persona entra con su propia cuenta de Microsoft 365. El equipo de MariaE usa sus propias cuentas. Los distribuidores, las agencias y Brandgentic entran como invitados en el Microsoft 365 de MariaE (Entra ID), así MariaE puede apagar el acceso de cualquiera desde un solo lugar. Los pocos administradores de Google Cloud entran con el mismo usuario de Microsoft (Google Cloud Identity Free, conectado a Microsoft 365), así que MariaE no necesita Google Workspace. No hay contraseñas compartidas. Cada persona tiene un rol (casa matriz, mercado directo, distribuidor, agencia) y un mercado.</li>
+<li><strong>Puerta de acceso a la IA (gateway).</strong> Guarda las llaves maestras de IA. Cada mercado recibe su propia llave con presupuesto mensual, herramientas permitidas y un registro completo de uso. Medellín ve lo que cada mercado gasta y produce.</li>
+<li><strong>Conector de solo lectura (MCP).</strong> Las herramientas de IA y quienes las usan pueden leer en vivo los datos del producto, las fotos, las reglas de estilo, las palabras clave y las reglas del mercado, pero no pueden cambiar los datos maestros. Nadie guarda copias propias que se desactualizan.</li>
+<li><strong>Aprobaciones y registro.</strong> Las plantillas nuevas y los textos principales nuevos necesitan una aprobación humana en Medellín (marca) y otra en el mercado. Cada pieza generada registra quién la hizo, de qué original salió y con qué reglas.</li>
+</ul>
+<h3>Capa 4: Estudio de IA (en la nube, en la cuenta de Google Cloud de MariaE)</h3>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Qué hace</th>
+<th>Lo que nunca puede hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gemini (textos e idiomas)</strong></td>
+<td>Escribe y adapta textos con la voz de cada mercado a partir de los datos del catálogo; traduce con el glosario de cada mercado; agrega palabras clave locales; revisa las afirmaciones contra las reglas del mercado</td>
+<td>Inventar datos del producto o escribir afirmaciones que no estén en la biblioteca de reglas</td>
+</tr>
+<tr>
+<td><strong>Nano Banana 3 (edición de imagen por capas)</strong></td>
+<td>Bloquea la capa de la prenda y la del cuerpo, y luego cambia el texto, el idioma, el fondo, la tabla de tallas, el precio, la moneda y los sellos, con las tipografías y colores exactos de la marca. Agrega una credencial de contenido (C2PA / SynthID) a cada archivo</td>
+<td>Cambiar la prenda, la tela, las costuras, el logo, la piel o la forma del cuerpo</td>
+</tr>
+<tr>
+<td><strong>Video y voz</strong></td>
+<td>Recorta y cambia el formato de los videos (9:16, 1:1, 16:9), agrega subtítulos y graba locución en ES/EN/PT a partir de guiones aprobados</td>
+<td>Crear mujeres generadas por IA usando la prenda</td>
+</tr>
+<tr>
+<td><strong>Control de calidad (automático)</strong></td>
+<td>Antes de cualquier descarga revisa: afirmaciones contra las reglas del mercado, GTIN oficial, tabla de tallas correcta para el mercado, textos legales obligatorios y la credencial de contenido</td>
+<td>Si algo falla, vuelve a una persona. Nunca se publica automáticamente</td>
+</tr>
+</tbody>
+</table>
+<p>Ningún mercado necesita computadores potentes ni tarjetas gráficas. Todo el trabajo pesado corre en la nube.</p>
+<h3>Capa 5: Los mercados (tres niveles)</h3>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Mercados</th>
+<th>Quién lo maneja</th>
+<th>Herramientas que usan</th>
+<th>Permisos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Mercados directos de la marca</strong></td>
+<td><strong>Colombia</strong> (mercado local, manejado desde Medellín), <strong>EE. UU.</strong> (empresa en EE. UU. con Brandgentic: Shopify, Amazon, TikTok Shop, Walmart, estudio de Largo, 3PL en Miami), <strong>Brasil</strong> (Cintas MariaE: Shopify, TikTok Shop, Amazon.com.br, Mercado Livre)</td>
+<td>MariaE y sus socios operativos</td>
+<td>Portal de mercados, plugin de Figma/Photoshop para diseñadores, herramientas de chat con IA (solo lectura), los paneles de cada canal</td>
+<td>Leen todo. Escriben en su carpeta, sus palabras clave, su glosario local, sus campos locales de listado y sus cuentas de canal</td>
+</tr>
+<tr>
+<td><strong>B. Mercados de distribuidores (Latinoamérica)</strong></td>
+<td><strong>Activos: Perú, Venezuela, Nicaragua, Honduras.</strong> Además, muchos otros distribuidores y revendedores (entre ellos en México) de los que Medellín todavía no tiene una lista completa</td>
+<td>Distribuidores independientes, manejados por Daniela (cuentas de las Américas)</td>
+<td>Portal de mercados y una app de Canva (la mayoría de los equipos de distribuidores ya diseñan en Canva), WhatsApp, Instagram, TikTok, Mercado Libre</td>
+<td>Leen el material y las plantillas aprobadas. Solo escriben en su carpeta. Deben usar los GTIN oficiales y las afirmaciones aprobadas</td>
+</tr>
+<tr>
+<td><strong>C. Próximo mercado: España, luego Europa</strong></td>
+<td><strong>España</strong> primero: MariaE ya tiene inventario allá, y en España vive una comunidad colombiana muy grande. Otros países de la UE después</td>
+<td>Por decidir (depende de quién tiene el inventario en España)</td>
+<td>Igual que el nivel A o B, según el modelo</td>
+<td>Se abre cuando se lance España. Antes se preparan las reglas, las tallas y el idioma</td>
+</tr>
+</tbody>
+</table>
+<p>Brasil funciona en el nivel A tanto si opera directo como si opera con un socio. El sistema no cambia, solo cambian los permisos.</p>
+<p><strong>Cómo encontrar a los distribuidores que MariaE todavía no conoce.</strong> MariaE tiene muchos distribuidores además de los cuatro activos, y no hay una lista completa. El Brand OS lo convierte en un registro, a cargo de Daniela:</p>
+<ol>
+<li>Daniela registra primero a los cuatro distribuidores activos (Perú, Venezuela, Nicaragua, Honduras).</li>
+<li>El portal tiene una página para pedir acceso. Todo vendedor que quiera las fotos oficiales, las plantillas y los kits de campaña mensuales tiene que registrarse: empresa, país, canales, contacto. El contenido gratis y listo para publicar es la razón para registrarse.</li>
+<li>Una búsqueda periódica en marketplaces y redes sociales (Mercado Libre, Amazon, TikTok, cuentas de Instagram <code>@fajasmariae_*</code>) encuentra a quienes venden productos MariaE o usan el nombre MariaE, y le pasa a Daniela los que no están registrados.</li>
+<li>Los distribuidores registrados reciben usuario, carpeta y kit mensual, y deben usar los códigos de barras oficiales y las afirmaciones aprobadas. Los vendedores no registrados no reciben nada más allá del sitio web público.</li>
+</ol>
+<hr />
+<h2>5. Quién puede ver y cambiar qué</h2>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Sistema oficial</th>
+<th>Casa matriz Medellín</th>
+<th>Nivel A (CO, EE. UU., BR)</th>
+<th>Nivel B (distribuidores)</th>
+<th>Herramientas de IA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SKU, códigos de barras, tallas</td>
+<td>Ofima → catálogo</td>
+<td><strong>Escribe</strong></td>
+<td>Lee</td>
+<td>Lee</td>
+<td>Lee</td>
+</tr>
+<tr>
+<td>Datos del producto y textos maestros</td>
+<td>Catálogo maestro</td>
+<td><strong>Escribe</strong></td>
+<td>Lee y escribe campos locales</td>
+<td>Lee</td>
+<td>Lee</td>
+</tr>
+<tr>
+<td>Fotos y videos originales</td>
+<td>Biblioteca (originales)</td>
+<td><strong>Escribe</strong></td>
+<td>Lee (el estudio de Largo también escribe originales de EE. UU.)</td>
+<td>Lee lo aprobado</td>
+<td>Lee</td>
+</tr>
+<tr>
+<td>Versiones por mercado</td>
+<td>Biblioteca <code>/Localized/{mercado}/</code></td>
+<td>Lee todo</td>
+<td><strong>Escribe lo suyo</strong></td>
+<td><strong>Escribe lo suyo</strong></td>
+<td>Escribe solo en la carpeta del mercado que lo pidió</td>
+</tr>
+<tr>
+<td>Guías de estilo y voz</td>
+<td>Brand Brain</td>
+<td><strong>Escribe</strong></td>
+<td>Lee y sugiere vocabulario local</td>
+<td>Lee</td>
+<td>Lee</td>
+</tr>
+<tr>
+<td>Afirmaciones y reglas por mercado</td>
+<td>Biblioteca de reglas</td>
+<td><strong>Escribe</strong> (con abogados)</td>
+<td>Lee y propone reglas locales (requiere aprobación)</td>
+<td>Lee</td>
+<td>Lee (las usa el control de calidad)</td>
+</tr>
+<tr>
+<td>Palabras clave</td>
+<td>Datos de mercado</td>
+<td>Lee todo</td>
+<td><strong>Escribe las suyas</strong></td>
+<td>Lee las suyas</td>
+<td>Lee</td>
+</tr>
+<tr>
+<td>Ventas, pauta, reseñas</td>
+<td>Datos de mercado</td>
+<td>Lee todo</td>
+<td>Lee lo suyo y los ganadores globales</td>
+<td>Lee lo suyo y los ganadores globales</td>
+<td>Lee</td>
+</tr>
+<tr>
+<td>Creadoras, clientas, distribuidores</td>
+<td>CRM de marca</td>
+<td>Lee todo</td>
+<td><strong>Escribe lo suyo</strong></td>
+<td><strong>Escribe lo suyo</strong> (si lo usan)</td>
+<td>Lee (no se envían datos personales a la IA sin una razón)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Idioma, tallas, moneda y reglas por mercado</h2>
+<table>
+<thead>
+<tr>
+<th>Mercado</th>
+<th>Idioma (cada uno por separado)</th>
+<th>Moneda</th>
+<th>Escala de tallas</th>
+<th>Entidades y reglas a revisar</th>
+<th>Canales principales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Colombia</strong></td>
+<td>es-CO</td>
+<td>COP</td>
+<td>CO (<code>00L</code> …)</td>
+<td>INVIMA (algunas fajas tienen registro sanitario)</td>
+<td>Canales propios, WhatsApp, TikTok, Instagram, Mercado Libre</td>
+</tr>
+<tr>
+<td><strong>EE. UU.</strong></td>
+<td>en-US <strong>y</strong> es-US (dos voces separadas, nunca mezcladas)</td>
+<td>USD</td>
+<td>US (escala del SKU global)</td>
+<td>FTC (publicidad honesta), políticas de Amazon para ropa y dispositivos médicos. El lenguaje posquirúrgico está en pausa; el sello INVIMA no se muestra en las imágenes en inglés</td>
+<td>Shopify, Amazon, TikTok Shop, Walmart</td>
+</tr>
+<tr>
+<td><strong>Brasil</strong></td>
+<td>pt-BR</td>
+<td>BRL (corrida mensual de precios: tasa de cambio + reglas)</td>
+<td>BR (<code>M</code> …)</td>
+<td>ANVISA (registro para fajas posquirúrgicas de primera etapa), etiquetado textil INMETRO</td>
+<td>Shopify, TikTok Shop, Amazon.com.br, Mercado Livre</td>
+</tr>
+<tr>
+<td><strong>Perú</strong></td>
+<td>es-PE</td>
+<td>PEN</td>
+<td>por confirmar</td>
+<td>DIGEMID (por confirmar para prendas de tipo médico)</td>
+<td>Distribuidor: Instagram, TikTok, WhatsApp</td>
+</tr>
+<tr>
+<td><strong>Venezuela</strong></td>
+<td>es-VE</td>
+<td>USD / VES</td>
+<td>por confirmar</td>
+<td>Por confirmar con abogados locales</td>
+<td>Distribuidor: Instagram (<code>@fajasmariae_venezuela</code>), WhatsApp</td>
+</tr>
+<tr>
+<td><strong>Nicaragua</strong></td>
+<td>es-NI</td>
+<td>NIO / USD</td>
+<td>por confirmar</td>
+<td>Por confirmar</td>
+<td>Distribuidor: Instagram (<code>@fajasmariaeni</code>), TikTok, WhatsApp</td>
+</tr>
+<tr>
+<td><strong>Honduras</strong></td>
+<td>es-HN</td>
+<td>HNL / USD</td>
+<td>por confirmar</td>
+<td>Por confirmar</td>
+<td>Distribuidor: Instagram, TikTok, WhatsApp</td>
+</tr>
+<tr>
+<td><strong>México y otros distribuidores (no todos conocidos)</strong></td>
+<td>Español local</td>
+<td>Local</td>
+<td>por confirmar</td>
+<td>México: COFEPRIS (por confirmar para prendas posquirúrgicas). Los demás por confirmar</td>
+<td>Instagram, TikTok, WhatsApp, Mercado Libre</td>
+</tr>
+<tr>
+<td><strong>España (primero en Europa)</strong></td>
+<td>es-ES para las clientas españolas. La voz colombiana también funciona para la comunidad colombiana</td>
+<td>EUR</td>
+<td>Tallas de la UE (por agregar al catálogo)</td>
+<td>Etiquetado textil de la UE, normas de seguridad de producto, normas de dispositivos médicos para cualquier afirmación posquirúrgica, privacidad (RGPD)</td>
+<td>Inventario ya en España. Canales por decidir (por ejemplo Amazon.es, tienda en línea propia, TikTok Shop, redes de la comunidad colombiana)</td>
+</tr>
+</tbody>
+</table>
+<p><em>"Por confirmar" quiere decir que la regla todavía no está en la biblioteca de reglas. Hay que llenarla con abogados locales antes de que ese mercado pueda usar las herramientas de IA para afirmaciones.</em></p>
+<hr />
+<h2>7. Cómo trabajan juntos los sistemas: cinco flujos del día a día</h2>
+<h3>Flujo A: Se lanza una referencia nueva en Medellín</h3>
+<ol>
+<li>I+D termina la prenda. Comercial crea la referencia, los SKU y los códigos de barras en Ofima.</li>
+<li>El catálogo maestro los toma automáticamente, con las tallas de CO, EE. UU. y BR.</li>
+<li>El estudio de Medellín toma fotos en modelo, detalles y la historia de la fábrica. Los originales entran a la biblioteca, etiquetados con la referencia.</li>
+<li>Gemini redacta el texto maestro en español a partir de los datos del catálogo. Marca lo aprueba.</li>
+<li>Todos los mercados ya ven la referencia nueva, con fotos y datos, en su portal.</li>
+</ol>
+<h3>Flujo B: Un ganador de EE. UU. se adapta para Brasil y Perú</h3>
+<ol>
+<li>Un video de prueba de talla del estudio de Largo vende bien en TikTok Shop EE. UU. Los datos le ponen el sello de "mejor desempeño".</li>
+<li>El equipo de Brasil lo abre en el portal y pide una versión para Brasil, con la llave de IA de Brasil.</li>
+<li>Gemini escribe el texto en portugués a partir de los datos del catálogo, la guía de voz de Cintas MariaE, las palabras clave de Brasil (Mercado Livre, Amazon.com.br, TikTok) y las reglas de ANVISA.</li>
+<li>Nano Banana 3 bloquea la prenda y el cuerpo, y cambia el texto, la tabla de tallas BR y el precio en R$. La herramienta de video agrega subtítulos o locución en portugués.</li>
+<li>El control de calidad revisa las afirmaciones, el GTIN y la tabla de tallas, y el resultado se guarda en <code>/Localized/BR/</code>. El distribuidor de Perú hace lo mismo en es-PE, y el resultado se guarda en <code>/Localized/PE/</code>.</li>
+</ol>
+<h3>Flujo C: Las publicaciones semanales de un distribuidor (Perú, Venezuela, Nicaragua, Honduras)</h3>
+<ol>
+<li>El distribuidor entra y abre el kit de campaña del mes (por ejemplo, Día de la Madre).</li>
+<li>Elige plantillas aprobadas. El sistema llena sus precios y moneda, su número de WhatsApp, su promesa de envío y sus hashtags locales.</li>
+<li>Las afirmaciones se revisan con las reglas de su país, y las piezas quedan listas para Instagram, TikTok o WhatsApp.</li>
+<li>Medellín ve qué usó cada distribuidor. Las ventas y los comentarios vuelven como datos.</li>
+</ol>
+<h3>Flujo D: Lo que dicen las clientas vuelve a Medellín</h3>
+<ol>
+<li>Se recogen las reseñas y los comentarios de Amazon, Mercado Libre, TikTok, Judge.me y WhatsApp en todos los mercados.</li>
+<li>El reporte de cada mes agrupa los temas (por ejemplo: "queda pequeña" frente a las tallas de EE. UU., incomodidad con tiras y bandas de silicona, y preguntas en Brasil sobre etapas de recuperación y estatura).</li>
+<li>I+D y el equipo de tallas deciden los ajustes: una tabla de tallas nueva, un cambio de patrón, un estilo nuevo. Los datos actualizados entran al catálogo, y todos los mercados los reciben al mismo tiempo.</li>
+</ol>
+<h3>Flujo E: Se abre España (y luego otros mercados)</h3>
+<ol>
+<li>Calidad y regulatorio llenan las reglas de España (reglas de la UE) con abogados. El catálogo agrega las tallas de la UE y el inventario que está en España.</li>
+<li>El equipo de Lisa agrega la guía de voz para España: español de España para las clientas locales y la voz colombiana para la comunidad colombiana.</li>
+<li>Se crean una llave y una carpeta para el mercado nuevo, y el equipo recibe sus usuarios.</li>
+<li>El mercado arranca desde el primer día con todos los originales, todos los ganadores y todas las reglas, en vez de empezar de cero.</li>
+</ol>
+<hr />
+<h2>8. Lo que cambiamos de la arquitectura genérica</h2>
+<p>El documento original se escribió para una marca de moda global genérica, con 20 distribuidores y software empresarial. Así se adapta a MariaE:</p>
+<table>
+<thead>
+<tr>
+<th>Especificación genérica</th>
+<th>Brand OS de MariaE</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Okta o un sistema de usuarios nuevo</td>
+<td><strong>Microsoft 365 (Entra ID)</strong>, que MariaE ya usa. Los distribuidores y socios entran como invitados</td>
+<td>No hay que comprar otro sistema de usuarios, y el acceso se apaga desde un solo lugar</td>
+</tr>
+<tr>
+<td>ERP empresarial (NetSuite/SAP)</td>
+<td><strong>Ofima se queda</strong> como sistema oficial de SKU y códigos de barras</td>
+<td>Ya es la fuente de MariaE y el catálogo ya la lee</td>
+</tr>
+<tr>
+<td>PIM empresarial (Akeneo/Plytix)</td>
+<td><strong>El catálogo maestro de MariaE</strong>, que ya está construido</td>
+<td>Ya garantiza un SKU y un GTIN por variante, con tallas CO/US/BR</td>
+</tr>
+<tr>
+<td>DAM empresarial (Bynder/Frontify) desde el primer día</td>
+<td><strong>Primero almacenamiento en la nube con nombres estrictos</strong>, luego un producto DAM dedicado</td>
+<td>Menor costo. Se cambia cuando el número de mercados y usuarios lo justifique</td>
+</tr>
+<tr>
+<td>Semrush / Ahrefs para palabras clave</td>
+<td><strong>Datos de búsqueda de Amazon, volumen de Google (clickstream), Mercado Libre y TikTok</strong></td>
+<td>Son los canales donde MariaE realmente vende</td>
+</tr>
+<tr>
+<td>20 distribuidores iguales</td>
+<td><strong>Tres niveles</strong>: directos (CO, EE. UU., BR), distribuidores (Latinoamérica), próximo (España, luego Europa)</td>
+<td>Los mercados de MariaE no funcionan todos igual</td>
+</tr>
+<tr>
+<td>Una lista conocida de distribuidores</td>
+<td><strong>Un registro de distribuidores</strong> a cargo de Daniela. El acceso al contenido oficial es la forma de registrar a los distribuidores desconocidos</td>
+<td>MariaE no tiene la lista completa de quiénes venden sus productos</td>
+</tr>
+<tr>
+<td>"Bloquear la capa de la prenda"</td>
+<td><strong>Bloquear la prenda y el cuerpo</strong>, sin antes y después hechos con IA</td>
+<td>La publicidad de fajas y prendas de compresión se juzga por su honestidad sobre el cuerpo</td>
+</tr>
+<tr>
+<td>Plugins de Figma/Adobe</td>
+<td><strong>App de Canva para distribuidores</strong>, Figma/Photoshop para los diseñadores de los estudios</td>
+<td>La mayoría de los equipos de distribuidores trabaja en Canva y WhatsApp, no en Adobe</td>
+</tr>
+<tr>
+<td>Mac Studio, NAS de 10GbE, 40–100 TB</td>
+<td><strong>A la medida de lo que producen los estudios de MariaE</strong></td>
+<td>Se empieza con lo que de verdad graban Medellín y Largo. El almacenamiento crece con el volumen</td>
+</tr>
+<tr>
+<td>Glosario legal genérico</td>
+<td><strong>Biblioteca de reglas por mercado</strong> construida sobre lo que ya sabemos (INVIMA, ANVISA, pausas de afirmaciones en Amazon EE. UU.)</td>
+<td>Las afirmaciones posquirúrgicas son el mayor riesgo de cumplimiento de MariaE</td>
+</tr>
+<tr>
+<td>Solo de la casa matriz hacia los distribuidores</td>
+<td><strong>Ciclo de retroalimentación</strong> desde cada mercado hacia I+D en Medellín</td>
+<td>MariaE es fabricante. Lo que dicen las clientas debe cambiar el producto, no solo la pauta</td>
+</tr>
+<tr>
+<td>Una sola marca</td>
+<td><strong>MariaE + Cintas MariaE + Curvia</strong> en un solo sistema</td>
+<td>Datos compartidos, voces separadas</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. Hoja de ruta</h2>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Cuándo</th>
+<th>Mercados</th>
+<th>Qué se construye</th>
+<th>Cómo sabemos que está lista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0. Bases</strong></td>
+<td>Dic 2026 – Ene 2027</td>
+<td>Todos (solo datos)</td>
+<td>Cargar el catálogo maestro en la base de datos compartida; corregir los errores de códigos de barras que quedan; organizar las carpetas y los nombres de la biblioteca por referencia; escribir la versión 1 de las reglas para EE. UU., CO y BR; conectar los usuarios de Microsoft 365 y la cuenta de Google Cloud</td>
+<td>Cada SKU activo tiene un solo GTIN; cada imagen de Amazon EE. UU. está archivada bajo su referencia; existen las reglas de 3 mercados</td>
+</tr>
+<tr>
+<td><strong>1. EE. UU. + Colombia</strong></td>
+<td>T1 2027</td>
+<td>CO, EE. UU.</td>
+<td>Herramientas de IA para textos e imágenes del lanzamiento en Amazon EE. UU. (tablas de tallas de EE. UU., imágenes en inglés sin afirmaciones prohibidas); flujo de trabajo entre los estudios de Medellín y Largo; reseñas con Judge.me; primeros sellos de desempeño</td>
+<td>Los listados y anuncios de EE. UU. salen del sistema; cero incumplimientos de afirmaciones en el lanzamiento</td>
+</tr>
+<tr>
+<td><strong>2. Brasil + Curvia</strong></td>
+<td>T2 2027</td>
+<td>BR</td>
+<td>Voz y reglas pt-BR conectadas; guía de estilo y biblioteca de Curvia; los precios mensuales de Brasil alimentan las plantillas</td>
+<td>Brasil reutiliza al menos un ganador de EE. UU. o CO cada semana; Curvia se lanza con su propio kit</td>
+</tr>
+<tr>
+<td><strong>3. Distribuidores de Latinoamérica</strong></td>
+<td>S2 2027</td>
+<td>PE, VE, NI, HN, y los demás a medida que se registren</td>
+<td>Registro de distribuidores y página para pedir acceso (Daniela); portal de mercados y app de Canva; llaves y carpetas para distribuidores; kits de campaña mensuales; revisión de cumplimiento de códigos de barras</td>
+<td>Cada distribuidor publica desde los kits aprobados; GTIN oficiales en cada listado de marketplace</td>
+</tr>
+<tr>
+<td><strong>4. España, luego Europa</strong></td>
+<td>2028, o antes como piloto, porque el inventario ya está allá</td>
+<td>España</td>
+<td>Tallas de la UE en el catálogo; guía de voz para España (es-ES y la comunidad colombiana); reglas de la UE; ventas desde el inventario en España</td>
+<td>España vende desde el sistema con datos de producto, reglas y creatividades completas. Luego el siguiente país de la UE</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>10. Gobierno del sistema</h2>
+<ul>
+<li><strong>Responsable de marca: Lisa (líder de mercadeo, Medellín):</strong> aprueba las plantillas nuevas, la guía de estilo y los textos principales. Tiene la última palabra en todo lo que toque la marca.</li>
+<li><strong>Cuentas de las Américas: Daniela:</strong> es dueña del registro de distribuidores, aprueba sus usuarios y llaves de mercado, y es el primer contacto de los distribuidores.</li>
+<li><strong>Líder de mercado (uno por mercado):</strong> aprueba los textos locales, las palabras clave y el glosario. Responde por las publicaciones de su mercado.</li>
+<li><strong>Calidad y regulatorio (Medellín + abogados locales):</strong> son dueños de la biblioteca de reglas. Ningún mercado puede usar la IA para afirmaciones hasta que sus reglas estén completas.</li>
+<li><strong>Brandgentic:</strong> construye y opera el sistema, las cargas de datos y el estudio de IA, en las cuentas de MariaE.</li>
+<li><strong>Revisión mensual:</strong> qué se vendió, qué material ganó, qué dijeron las clientas, cuánto gastó cada mercado en IA y qué debería cambiar I+D.</li>
+<li><strong>Cuando termina la relación con un distribuidor:</strong> se apagan sus usuarios y su llave de mercado. Todo lo que hizo queda en la biblioteca de MariaE.</li>
+</ul>
+<hr />
+<h2>11. Riesgos y cómo los manejamos</h2>
+<table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Cómo lo maneja el Brand OS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La IA cambia cómo se ve una prenda o un cuerpo</td>
+<td>Las capas de la prenda y del cuerpo están bloqueadas; cada archivo lleva credencial de contenido; el control de calidad rechaza cambios en esas zonas</td>
+</tr>
+<tr>
+<td>Una afirmación posquirúrgica incumple las reglas de un mercado</td>
+<td>Cada texto se revisa con las reglas de ese mercado antes de la descarga; si las reglas no existen, el mercado queda bloqueado en vez de dejar pasar la afirmación</td>
+</tr>
+<tr>
+<td>Los distribuidores usan otros códigos de barras o crean listados duplicados</td>
+<td>GTIN oficial obligatorio; los listados se comparan con el catálogo; las reseñas se consolidan por GTIN</td>
+</tr>
+<tr>
+<td>Las tallas confunden a las clientas en un mercado nuevo</td>
+<td>Mapa de tallas por mercado en el catálogo; tabla de tallas obligatoria en las imágenes de cada producto; los comentarios de "queda pequeña" vuelven a I+D</td>
+</tr>
+<tr>
+<td>Distribuidores desconocidos usan fotos viejas o afirmaciones prohibidas</td>
+<td>Registro y página para pedir acceso; la búsqueda en marketplaces y redes le pasa a Daniela los vendedores no registrados</td>
+</tr>
+<tr>
+<td>Los costos de IA se salen de control</td>
+<td>Presupuesto mensual por llave de mercado; Medellín ve el uso por mercado</td>
+</tr>
+<tr>
+<td>Los datos quedan en manos de un socio cuando termina la relación</td>
+<td>Todas las cuentas son de MariaE; el acceso es personal y se puede retirar</td>
+</tr>
+<tr>
+<td>El sistema se vuelve demasiado complejo para una empresa familiar</td>
+<td>Se empieza con lo que ya existe (Ofima, el catálogo, los Brand Brains); las herramientas pagas solo se agregan cuando hay una necesidad clara</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>12. Decisiones</h2>
+<p><strong>Ya definidas (11 de diciembre de 2026):</strong></p>
+<ul>
+<li><strong>Usuarios:</strong> Microsoft 365. Los distribuidores y socios entran como invitados.</li>
+<li><strong>Cuenta en la nube:</strong> el estudio de IA corre en la cuenta de Google Cloud de MariaE, con Brandgentic como operador.</li>
+<li><strong>Distribuidores activos:</strong> Perú, Venezuela, Nicaragua y Honduras. Hay muchos más, y se van a encontrar con el registro.</li>
+<li><strong>Líderes:</strong> Lisa lidera mercadeo en Medellín (responsable de marca). Daniela maneja las cuentas de las Américas (registro de distribuidores).</li>
+<li><strong>Europa:</strong> primero España. MariaE ya tiene inventario allá, y en España vive una comunidad colombiana muy grande.</li>
+</ul>
+<p><strong>Todavía abiertas:</strong></p>
+<ol>
+<li><strong>Inventario en España:</strong> ¿quién lo tiene (MariaE, un distribuidor o un socio), cuántas unidades de qué referencias, y por qué canales debería venderse?</li>
+<li><strong>Canales en Colombia:</strong> ¿qué canales maneja MariaE directamente en Colombia (tiendas, sitio web, WhatsApp, Mercado Libre)?</li>
+<li><strong>Otros líderes:</strong> ¿quién lidera I+D, el estudio, y calidad y regulatorio en Medellín?</li>
+<li><strong>Canales de los distribuidores:</strong> ¿Perú, Venezuela, Nicaragua y Honduras manejan sus propias cuentas de marketplace, o solo redes sociales y WhatsApp?</li>
+<li><strong>Arranque de la fase 0:</strong> aprobar el trabajo de bases para diciembre de 2026 y enero de 2027, para que el lanzamiento de enero en EE. UU. ya funcione sobre el sistema.</li>
+</ol></div></body></html>

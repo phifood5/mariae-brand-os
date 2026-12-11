@@ -1,0 +1,287 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1160" width="1500" height="1160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="ar-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
+<marker id="ar-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+<marker id="ar-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+<marker id="ar-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
+<marker id="ar-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+<marker id="ar-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/></marker>
+<marker id="ar-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+</defs>
+<rect x="0" y="0" width="1500" height="1160" rx="14" fill="#f8fafc" />
+<rect x="20" y="16" width="1460" height="58" rx="10" fill="#0f172a" />
+<text x="40" y="42" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start" >MariaE Brand OS: how the systems work together</text>
+<text x="40" y="62" font-size="11.5" font-weight="400" fill="#94a3b8" text-anchor="start" >Medellín owns the truth  ·  each market owns its voice, within the rules  ·  Colombia · USA · Brazil · Latin American distributors · Spain, then Europe</text>
+<rect x="20" y="90" width="1370" height="172" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4" />
+<rect x="24" y="96" width="26" height="160" rx="7" fill="#7c3aed" />
+<text x="37" y="180.0" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle" transform="rotate(-90 37 176.0)" letter-spacing="1.2">MEDELLÍN HQ</text>
+<rect x="52" y="108" width="180" height="136" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2" filter="url(#sh)"/>
+<text x="62" y="128" font-size="12" font-weight="700" fill="#4c1d95" text-anchor="start" >Commercial &amp; Export</text>
+<text x="62" y="146.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Ofima references</text>
+<text x="62" y="159.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >SKUs &amp; barcodes (GTIN)</text>
+<text x="62" y="173.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Colors, CO / US / BR sizes</text>
+<text x="62" y="186.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >FCA price list</text>
+<text x="62" y="234" font-size="9.5" font-weight="700" fill="#4c1d95" text-anchor="start" >WRITES → Ofima</text>
+<rect x="242" y="108" width="180" height="136" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2" filter="url(#sh)"/>
+<text x="252" y="128" font-size="12" font-weight="700" fill="#4c1d95" text-anchor="start" >Design, Patterns &amp; R&amp;D</text>
+<text x="252" y="146.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Fabric, compression level</text>
+<text x="252" y="159.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Construction, care, fit</text>
+<text x="252" y="173.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >New styles from what</text>
+<text x="252" y="186.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >customers say</text>
+<text x="252" y="234" font-size="9.5" font-weight="700" fill="#4c1d95" text-anchor="start" >WRITES → Catalog</text>
+<rect x="432" y="108" width="180" height="136" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2" filter="url(#sh)"/>
+<text x="442" y="128" font-size="12" font-weight="700" fill="#4c1d95" text-anchor="start" >Medellín Studio</text>
+<text x="442" y="146.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Catalog &amp; on-model shoots</text>
+<text x="442" y="159.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >“Inside the factory” story</text>
+<text x="442" y="173.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Spanish Lives</text>
+<text x="442" y="186.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >+ Largo studio (US bodies)</text>
+<text x="442" y="234" font-size="9.5" font-weight="700" fill="#4c1d95" text-anchor="start" >WRITES → Library</text>
+<rect x="622" y="108" width="180" height="136" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2" filter="url(#sh)"/>
+<text x="632" y="128" font-size="12" font-weight="700" fill="#4c1d95" text-anchor="start" >Brand &amp; Marketing</text>
+<text x="632" y="146.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Lead: Lisa</text>
+<text x="632" y="159.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Style guides: MariaE,</text>
+<text x="632" y="173.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Cintas MariaE, Curvia</text>
+<text x="632" y="186.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Approves templates</text>
+<text x="632" y="234" font-size="9.5" font-weight="700" fill="#4c1d95" text-anchor="start" >WRITES → Brand Brain</text>
+<rect x="812" y="108" width="180" height="136" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2" filter="url(#sh)"/>
+<text x="822" y="128" font-size="12" font-weight="700" fill="#4c1d95" text-anchor="start" >Quality &amp; Regulatory</text>
+<text x="822" y="146.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Allowed / banned claims</text>
+<text x="822" y="159.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >INVIMA, ANVISA, FTC …</text>
+<text x="822" y="173.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Label &amp; size-chart rules</text>
+<text x="822" y="186.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >With local counsel</text>
+<text x="822" y="234" font-size="9.5" font-weight="700" fill="#4c1d95" text-anchor="start" >WRITES → Rules</text>
+<rect x="1002" y="108" width="180" height="136" rx="9" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2" filter="url(#sh)"/>
+<text x="1012" y="128" font-size="12" font-weight="700" fill="#4c1d95" text-anchor="start" >Americas Accounts</text>
+<text x="1012" y="146.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Lead: Daniela</text>
+<text x="1012" y="159.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Distributor registry</text>
+<text x="1012" y="173.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >PE · VE · NI · HN + more</text>
+<text x="1012" y="186.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Logins &amp; market keys</text>
+<text x="1012" y="234" font-size="9.5" font-weight="700" fill="#4c1d95" text-anchor="start" >WRITES → CRM</text>
+<rect x="1192" y="108" width="180" height="136" rx="9" fill="#7c3aed" />
+<text x="1202" y="128" font-size="12" font-weight="800" fill="#ffffff" text-anchor="start" >C.I. Creaciones Segar</text>
+<text x="1202" y="146.0" font-size="10" font-weight="400" fill="#ede9fe" text-anchor="start" >Itagüí · Medellín · since 1993</text>
+<text x="1202" y="159.5" font-size="10" font-weight="400" fill="#ede9fe" text-anchor="start" >Fabric to garment in-house</text>
+<text x="1202" y="173.0" font-size="10" font-weight="400" fill="#ede9fe" text-anchor="start" >MariaE · Cintas · Curvia</text>
+<rect x="1198" y="198" width="168" height="40" rx="7" fill="#ffffff" fill-opacity="0.16"/>
+<text x="1204" y="214" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="start" >Medellín owns the truth.</text>
+<text x="1204" y="230" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="start" >Markets own their voice.</text>
+<rect x="20" y="302" width="1370" height="198" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.4" />
+<rect x="24" y="308" width="26" height="186" rx="7" fill="#2563eb" />
+<text x="37" y="405.0" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle" transform="rotate(-90 37 401.0)" letter-spacing="1.2">BRAND DATA CORE</text>
+<rect x="52" y="320" width="180" height="130" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" filter="url(#sh)"/>
+<text x="62" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="start" >Ofima (ERP)</text>
+<text x="62" y="358.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >References, global SKUs</text>
+<text x="62" y="371.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >One GTIN per variant</text>
+<text x="62" y="385.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >CO / US / BR sizes</text>
+<text x="62" y="398.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >FCA prices</text>
+<text x="62" y="440" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" >System of record</text>
+<rect x="242" y="320" width="180" height="130" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" filter="url(#sh)"/>
+<text x="252" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="start" >Master catalog (PIM)</text>
+<text x="252" y="358.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Product facts per ref.</text>
+<text x="252" y="371.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Size map per market</text>
+<text x="252" y="385.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Texts ES · EN · PT</text>
+<text x="252" y="398.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Listing status by channel</text>
+<text x="252" y="440" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" >Already built</text>
+<rect x="432" y="320" width="180" height="130" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" filter="url(#sh)"/>
+<text x="442" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="start" >Image &amp; video library</text>
+<text x="442" y="358.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Raw files → masters</text>
+<text x="442" y="371.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >/Localized/{market}/</text>
+<text x="442" y="385.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Tagged by ref. &amp; SKU</text>
+<text x="442" y="398.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Top-performer badges</text>
+<text x="442" y="440" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" >Cloud storage → DAM</text>
+<rect x="622" y="320" width="180" height="130" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" filter="url(#sh)"/>
+<text x="632" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="start" >Brand Brain</text>
+<text x="632" y="358.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Style guide &amp; voice</text>
+<text x="632" y="371.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >per market and brand</text>
+<text x="632" y="385.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Customer voice (VoC)</text>
+<text x="632" y="398.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Competitor notes</text>
+<text x="632" y="440" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" >MariaE · Cintas · Curvia</text>
+<rect x="812" y="320" width="180" height="130" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" filter="url(#sh)"/>
+<text x="822" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="start" >Market rules library</text>
+<text x="822" y="358.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Claims allowed / banned</text>
+<text x="822" y="371.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Registrations, labels</text>
+<text x="822" y="385.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Marketplace policies</text>
+<text x="822" y="398.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Per country</text>
+<text x="822" y="440" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" >US · CO · BR first</text>
+<rect x="1002" y="320" width="180" height="130" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" filter="url(#sh)"/>
+<text x="1012" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="start" >Brand CRM</text>
+<text x="1012" y="358.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Creators, customers</text>
+<text x="1012" y="371.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Wholesale buyers</text>
+<text x="1012" y="385.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Distributors &amp; contacts</text>
+<text x="1012" y="398.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Per brand and market</text>
+<text x="1012" y="440" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" >Each market: own records</text>
+<rect x="1192" y="320" width="180" height="130" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2" filter="url(#sh)"/>
+<text x="1202" y="340" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="start" >Market &amp; sales data</text>
+<text x="1202" y="358.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Sales, ads, ROAS</text>
+<text x="1202" y="371.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Amazon &amp; Google search</text>
+<text x="1202" y="385.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Mercado Libre, TikTok</text>
+<text x="1202" y="398.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Reviews, competitors</text>
+<text x="1202" y="440" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" >Automatic feeds only</text>
+<path d="M 142.0 244 L 142.0 318" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ar-purple)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 332.0 244 L 332.0 318" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ar-purple)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 522.0 244 L 522.0 318" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ar-purple)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 712.0 244 L 712.0 318" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ar-purple)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 902.0 244 L 902.0 318" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ar-purple)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1092.0 244 L 1092.0 318" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ar-purple)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 142.0 450 L 142.0 466 L 320.0 466 L 320.0 452" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ar-blue)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="231.0" y="462" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle" >auto sync</text>
+<path d="M 344.0 450 L 344.0 466 L 510.0 466 L 510.0 452" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ar-blue)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="427.0" y="462" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle" >tags ref./SKU</text>
+<path d="M 1282.0 450 L 1282.0 484 L 534.0 484 L 534.0 452" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ar-blue)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="942.0" y="480" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle" >top-performer badges</text>
+<rect x="20" y="542" width="640" height="248" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4" />
+<rect x="20" y="542" width="640" height="28" rx="12" fill="#475569" />
+<rect x="20" y="558" width="640" height="12" rx="0" fill="#475569" />
+<text x="36" y="561" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="start" letter-spacing="1">ACCESS &amp; CONTROL</text>
+<rect x="730" y="542" width="660" height="248" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.4" />
+<rect x="730" y="542" width="660" height="28" rx="12" fill="#059669" />
+<rect x="730" y="558" width="660" height="12" rx="0" fill="#059669" />
+<text x="746" y="561" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="start" letter-spacing="1">AI STUDIO  ·  on MariaE's Google Cloud account</text>
+<rect x="34" y="582" width="300" height="96" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#sh)"/>
+<text x="44" y="602" font-size="12" font-weight="700" fill="#1e293b" text-anchor="start" >Logins &amp; roles  ·  Microsoft 365</text>
+<text x="44" y="620" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Personal Microsoft 365 login for everyone</text>
+<text x="44" y="635" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Distributors &amp; partners join as guest accounts</text>
+<text x="44" y="650" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >No shared passwords · switched off in one place</text>
+<rect x="346" y="582" width="300" height="96" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#sh)"/>
+<text x="356" y="602" font-size="12" font-weight="700" fill="#1e293b" text-anchor="start" >Read-only connector (MCP)</text>
+<text x="356" y="620" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >AI reads live facts, images, styles, rules and</text>
+<text x="356" y="635" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >keywords, and never changes master data</text>
+<text x="356" y="650" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >No private copies that go out of date</text>
+<rect x="34" y="690" width="300" height="96" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#sh)"/>
+<text x="44" y="710" font-size="12" font-weight="700" fill="#1e293b" text-anchor="start" >Approvals &amp; audit log</text>
+<text x="44" y="728" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >New templates &amp; hero copy: Medellín + market</text>
+<text x="44" y="743" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Every asset records who made it, from which</text>
+<text x="44" y="758" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >master, and with which rules</text>
+<rect x="346" y="690" width="300" height="96" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#sh)"/>
+<text x="356" y="710" font-size="12" font-weight="700" fill="#1e293b" text-anchor="start" >AI gateway  ·  one key per market</text>
+<text x="356" y="728" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Monthly budget, allowed tools, usage log</text>
+<text x="356" y="743" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >CO · US · BR · PE · VE · NI · HN · ES</text>
+<text x="356" y="758" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Medellín sees spend by market</text>
+<rect x="744" y="582" width="310" height="96" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="754" y="602" font-size="12" font-weight="700" fill="#064e3b" text-anchor="start" >Gemini  ·  copy &amp; language</text>
+<text x="754" y="620" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Writes in each market's voice from catalog facts</text>
+<text x="754" y="635" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Translates with each glossary · local keywords</text>
+<text x="754" y="650" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Checks every claim against the market rules</text>
+<rect x="1066" y="582" width="310" height="96" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="1076" y="602" font-size="12" font-weight="700" fill="#064e3b" text-anchor="start" >Nano Banana 3  ·  image layers</text>
+<text x="1076" y="620" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >LOCKS the garment and body layers</text>
+<text x="1076" y="635" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Swaps text, background, size chart, price, badges</text>
+<text x="1076" y="650" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Exact brand fonts &amp; colors · C2PA / SynthID</text>
+<rect x="744" y="690" width="310" height="96" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="754" y="710" font-size="12" font-weight="700" fill="#064e3b" text-anchor="start" >Video &amp; voice</text>
+<text x="754" y="728" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Cut-downs and resize: 9:16 · 1:1 · 16:9</text>
+<text x="754" y="743" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Subtitles + voice-over ES · EN · PT</text>
+<text x="754" y="758" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Never AI-generated women wearing the garment</text>
+<rect x="1066" y="690" width="310" height="96" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" filter="url(#sh)"/>
+<text x="1076" y="710" font-size="12" font-weight="700" fill="#064e3b" text-anchor="start" >Quality gate (automatic)</text>
+<text x="1076" y="728" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Claims vs. market rules · official GTIN</text>
+<text x="1076" y="743" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Right size chart · legal text · credential</text>
+<text x="1076" y="758" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Fails go back to a person, never auto-published</text>
+<path d="M 332.0 500 L 332.0 510 L 1282.0 510 L 1282.0 500" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 522.0 500 L 522.0 510" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 712.0 500 L 712.0 510" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 902.0 500 L 902.0 510" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 496.0 510 L 496.0 580" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="506.0" y="526" font-size="9.5" font-weight="700" fill="#059669" text-anchor="start" >read-only · live context</text>
+<path d="M 646 630.0 L 742 630.0" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="695.0" y="612.0" font-size="9" font-weight="700" fill="#059669" text-anchor="middle" >brand</text>
+<text x="695.0" y="623.0" font-size="9" font-weight="700" fill="#059669" text-anchor="middle" >context</text>
+<path d="M 646 738.0 L 742 738.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ar-ink)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="695.0" y="720.0" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle" >checked</text>
+<text x="695.0" y="731.0" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle" >requests</text>
+<path d="M 1054 630.0 L 1064 630.0" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#ar-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 899.0 678 L 899.0 688" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#ar-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1221.0 678 L 1221.0 688" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#ar-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1054 738.0 L 1064 738.0" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#ar-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="834" width="1370" height="262" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4" />
+<rect x="24" y="840" width="26" height="250" rx="7" fill="#d97706" />
+<text x="37" y="969.0" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle" transform="rotate(-90 37 965.0)" letter-spacing="1.2">MARKETS</text>
+<rect x="52" y="846" width="1320" height="30" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4" />
+<text x="64" y="865" font-size="10.5" font-weight="700" fill="#78350f" text-anchor="start" >MARKET TOOLS   ·   Market portal (1-click localize)   ·   Canva app (distributors)   ·   Figma / Photoshop plugin (designers)   ·   AI chat, read-only</text>
+<rect x="52" y="886" width="592" height="198" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4" fill-opacity="0.55"/>
+<text x="64" y="904" font-size="11" font-weight="800" fill="#78350f" text-anchor="start" letter-spacing="0.6">A · BRAND-DIRECT MARKETS</text>
+<rect x="62" y="914" width="182" height="138" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4" filter="url(#sh)"/>
+<rect x="72" y="924" width="30" height="18" rx="5" fill="#d97706" />
+<text x="87" y="937" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >CO</text>
+<text x="110" y="938" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start" >Colombia</text>
+<text x="72" y="960.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Home market, run from</text>
+<text x="72" y="973.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Medellín</text>
+<text x="72" y="987.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >WhatsApp · TikTok ·</text>
+<text x="72" y="1000.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Instagram · Mercado Libre</text>
+<text x="72" y="1042" font-size="9.5" font-weight="700" fill="#78350f" text-anchor="start" >es-CO · COP · INVIMA</text>
+<rect x="254" y="914" width="182" height="138" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4" filter="url(#sh)"/>
+<rect x="264" y="924" width="30" height="18" rx="5" fill="#d97706" />
+<text x="279" y="937" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >US</text>
+<text x="302" y="938" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start" >USA</text>
+<text x="264" y="960.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >US entity + Brandgentic</text>
+<text x="264" y="973.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Shopify · Amazon ·</text>
+<text x="264" y="987.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >TikTok Shop · Walmart</text>
+<text x="264" y="1000.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Largo studio · Miami 3PL</text>
+<text x="264" y="1042" font-size="9.5" font-weight="700" fill="#78350f" text-anchor="start" >en-US + es-US · USD · FTC</text>
+<rect x="446" y="914" width="182" height="138" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4" filter="url(#sh)"/>
+<rect x="456" y="924" width="30" height="18" rx="5" fill="#d97706" />
+<text x="471" y="937" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >BR</text>
+<text x="494" y="938" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start" >Brazil · Cintas MariaE</text>
+<text x="456" y="960.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Shopify · TikTok Shop ·</text>
+<text x="456" y="973.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Amazon.com.br ·</text>
+<text x="456" y="987.0" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Mercado Livre</text>
+<text x="456" y="1000.5" font-size="10" font-weight="400" fill="#475569" text-anchor="start" >Creators in Brazil</text>
+<text x="456" y="1042" font-size="9.5" font-weight="700" fill="#78350f" text-anchor="start" >pt-BR · BRL · ANVISA</text>
+<text x="64" y="1076" font-size="9.5" font-weight="600" fill="#0f172a" text-anchor="start" >Read everything · write own folder, keywords, glossary, local listing fields</text>
+<rect x="656" y="886" width="404" height="198" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4" fill-opacity="0.55"/>
+<text x="668" y="904" font-size="11" font-weight="800" fill="#78350f" text-anchor="start" letter-spacing="0.6">B · DISTRIBUTORS · LATIN AMERICA (DANIELA)</text>
+<rect x="668" y="916" width="30" height="18" rx="5" fill="#d97706" />
+<text x="683" y="929" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >PE</text>
+<text x="704" y="929" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Peru</text>
+<rect x="796" y="916" width="30" height="18" rx="5" fill="#d97706" />
+<text x="811" y="929" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >VE</text>
+<text x="832" y="929" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Venezuela</text>
+<rect x="924" y="916" width="30" height="18" rx="5" fill="#d97706" />
+<text x="939" y="929" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >NI</text>
+<text x="960" y="929" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Nicaragua</text>
+<rect x="668" y="940" width="30" height="18" rx="5" fill="#d97706" />
+<text x="683" y="953" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >HN</text>
+<text x="704" y="953" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Honduras</text>
+<rect x="796" y="940" width="30" height="18" rx="5" fill="#d97706" />
+<text x="811" y="953" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >+</text>
+<text x="832" y="953" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >more, unregistered</text>
+<text x="668" y="982" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >Unknown distributors register in the portal</text>
+<text x="668" y="997" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >Monthly campaign kits, auto-filled with local</text>
+<text x="668" y="1012" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >price, currency, WhatsApp and shipping promise</text>
+<text x="668" y="1027" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >Official GTINs required on every listing</text>
+<text x="668" y="1076" font-size="9.5" font-weight="600" fill="#0f172a" text-anchor="start" >Read approved assets · write only their own folder</text>
+<rect x="1072" y="886" width="300" height="198" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.4" fill-opacity="0.55" stroke-dasharray="5 4"/>
+<text x="1084" y="904" font-size="11" font-weight="800" fill="#78350f" text-anchor="start" letter-spacing="0.6">C · NEXT: SPAIN, THEN EUROPE</text>
+<rect x="1084" y="916" width="30" height="18" rx="5" fill="#d97706" />
+<text x="1099" y="929" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle" >ES</text>
+<text x="1122" y="930" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start" >Spain</text>
+<text x="1084" y="958" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >Stock already in Spain</text>
+<text x="1084" y="973" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >es-ES + Colombian community</text>
+<text x="1084" y="988" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >EUR · EU sizes · EU rules</text>
+<text x="1084" y="1003" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" >Then more EU countries</text>
+<text x="1084" y="1076" font-size="9.5" font-weight="600" fill="#0f172a" text-anchor="start" >Opens with Spain · rules, sizes, language first</text>
+<path d="M 496.0 846 L 496.0 788" fill="none" stroke="#0f172a" stroke-width="2.2" marker-end="url(#ar-ink)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="506.0" y="816" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="start" >requests signed with the market key</text>
+<path d="M 34 612 L 28 612 L 28 832" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ar-slate)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1221.0 786 L 1221.0 844" fill="none" stroke="#d97706" stroke-width="2.6" marker-end="url(#ar-amber)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1211.0" y="816" font-size="9.5" font-weight="700" fill="#78350f" text-anchor="end" >approved, signed assets → library /Localized/{market}/ → ready to publish</text>
+<path d="M 1390 965.0 L 1440 965.0 L 1440 385 L 1374 385" fill="none" stroke="#e11d48" stroke-width="2.4" marker-end="url(#ar-rose)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1440 385 L 1440 176 L 1374 176" fill="none" stroke="#e11d48" stroke-width="2.4" marker-end="url(#ar-rose)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1462" y="570.5" font-size="10.5" font-weight="800" fill="#e11d48" text-anchor="middle" transform="rotate(-90 1462 570.5)" letter-spacing="1">FEEDBACK  ·  SALES · ADS · REVIEWS · CUSTOMER VOICE</text>
+<rect x="20" y="1108" width="1460" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+<path d="M 36 1128 L 70 1128" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ar-purple)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="1132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Writes masters (Medellín)</text>
+<path d="M 251.5 1128 L 285.5 1128" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#ar-blue)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="293.5" y="1132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Automatic sync</text>
+<path d="M 402.1 1128 L 436.1 1128" fill="none" stroke="#475569" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ar-slate)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="444.1" y="1132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Logins &amp; permissions</text>
+<path d="M 588.1 1128 L 622.1 1128" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ar-green)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="630.1" y="1132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Read-only context</text>
+<path d="M 756.4000000000001 1128 L 790.4000000000001 1128" fill="none" stroke="#0f172a" stroke-width="2.4" marker-end="url(#ar-ink)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="798.4000000000001" y="1132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >AI requests (market key)</text>
+<path d="M 966.0000000000001 1128 L 1000.0000000000001 1128" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#ar-amber)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1008.0000000000001" y="1132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Localized output (own folder)</text>
+<path d="M 1205.1000000000001 1128 L 1239.1000000000001 1128" fill="none" stroke="#e11d48" stroke-width="2.4" marker-end="url(#ar-rose)" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1247.1000000000001" y="1132" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start" >Feedback to Medellín</text>
+</svg>
